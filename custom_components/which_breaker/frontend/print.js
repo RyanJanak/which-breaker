@@ -114,6 +114,25 @@ td .tag {
   max-height: 172mm;
 }
 `;
+// Prints a page of its own from a hidden frame. `ready` can adjust it first.
+export async function printPage(html, ready) {
+  if (typeof window.print !== 'function') throw new Error('no print');
+  document.getElementById('bp-print')?.remove();
+  const f = document.createElement('iframe');
+  f.id = 'bp-print';
+  f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
+  f.srcdoc = html;
+  await new Promise(r => {
+    f.onload = r;
+    document.body.append(f);
+  });
+  ready?.(f.contentDocument);
+  if (window.bpNoPrint) return html;
+  f.contentWindow.focus();
+  f.contentWindow.print();
+  return html;
+}
+
 export async function printPanel(M) {
   const when = new Date().toLocaleDateString(undefined, { dateStyle: 'medium' }),
     foot = /* HTML */ `<p style="margin-top:2mm;color:#444">
@@ -232,18 +251,5 @@ export async function printPanel(M) {
 <h1>For the electrician</h1>${fix}${foot}
 </section>
 </body></html>`;
-  if (typeof window.print !== 'function') throw new Error('no print');
-  document.getElementById('bp-print')?.remove();
-  const f = document.createElement('iframe');
-  f.id = 'bp-print';
-  f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0';
-  f.srcdoc = html;
-  await new Promise(r => {
-    f.onload = r;
-    document.body.append(f);
-  });
-  if (window.bpNoPrint) return html;
-  f.contentWindow.focus();
-  f.contentWindow.print();
-  return html;
+  return printPage(html);
 }

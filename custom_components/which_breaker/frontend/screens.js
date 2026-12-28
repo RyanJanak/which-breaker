@@ -453,6 +453,29 @@ export const Screens = Base =>
           'top',
         );
       if (d === 'fix') return w(Forms.fixList(M, { edit: this.canEdit, note: u.note }));
+      if (d === 'print')
+        return w(
+          /* HTML */ `<div class="row">
+              <h2 class="g">Print</h2>
+              ${x}
+            </div>
+            <div>
+              <h3>Sticker for the panel door</h3>
+              <p class="sec">
+                One 4 × 6 inch shipping label. Every breaker where it sits in the box, and what it feeds.
+                Black only, with no floor plan. Choose 4 × 6 paper and 100% size when you print.
+              </p>
+            </div>
+            ${btn('printsticker', 'Print the sticker', { c: 'p' })}
+            <div>
+              <h3>Everything</h3>
+              <p class="sec">
+                Letter size pages with the box, each breaker, every room, the floor plans and the electrician
+                list. You can save it as a PDF. Keep it somewhere private.
+              </p>
+            </div>
+            ${btn('printfull', 'Print everything')}`,
+        );
       if (d === 'menu')
         return w(
           /* HTML */ `<div class="row">

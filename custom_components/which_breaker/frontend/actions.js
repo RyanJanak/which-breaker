@@ -99,6 +99,7 @@ const pageButtons = ({ app, u, M, s, v }) => ({
   },
 });
 
+const NO_PRINT = 'Printing did not open here. Try it on a computer.';
 // Undo, printing, exporting and copying.
 const fileButtons = ({ app, u, M }) => ({
   undo: () => app.undo(),
@@ -106,12 +107,19 @@ const fileButtons = ({ app, u, M }) => ({
     app.sync.discard();
     app.undos = [];
   },
-  print: async () => {
+  print: () => {
+    u.dialog = 'print';
+    app.draw();
+  },
+  printfull: async () => {
     u.dialog = '';
     app.draw();
-    (await import('./print.js'))
-      .printPanel(M)
-      .catch(() => app.toast('Printing did not open here. Try it on a computer.'));
+    (await import('./print.js')).printPanel(M).catch(() => app.toast(NO_PRINT));
+  },
+  printsticker: async () => {
+    u.dialog = '';
+    app.draw();
+    (await import('./sticker.js')).printSticker(M).catch(() => app.toast(NO_PRINT));
   },
   export: () => {
     const n = { ...M.doc, exported: new Date().toISOString().slice(0, 10) },
