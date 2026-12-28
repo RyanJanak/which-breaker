@@ -41,7 +41,7 @@ export const Screens = Base =>
               ? '<div class="net" role="status">No connection. Showing the last copy.</div>'
               : '';
       return /* HTML */ `<header>
-          ${this._store.menu ? ib('menu', 'hamenu', 'Open the sidebar') : ''}
+          ${this.hasMenu ? ib('menu', 'hamenu', 'Open the sidebar') : ''}
           <h2>${title}</h2>
           ${right}
         </header>

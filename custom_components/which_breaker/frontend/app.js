@@ -58,6 +58,13 @@ export class WhichBreakerApp extends Touch(Testing(Changes(PlanView(Screens(HTML
     this.app.addEventListener('wheel', e => this.wheel(e), { passive: false });
   }
 
+  // Whether to show a button that opens Home Assistant's sidebar
+  set menuButton(on) {
+    if (on === this.hasMenu) return;
+    this.hasMenu = on;
+    this.draw();
+  }
+
   set store(s) {
     this._store = s;
     if (this.isConnected) this.start();
