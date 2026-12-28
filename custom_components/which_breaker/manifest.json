@@ -1,0 +1,14 @@
+{
+  "domain": "which_breaker",
+  "name": "Which Breaker",
+  "codeowners": ["@RyanJanak"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/RyanJanak/which-breaker",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/RyanJanak/which-breaker/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

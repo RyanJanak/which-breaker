@@ -1,0 +1,11 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Which Breaker",
+        "description": "Find the breaker for any outlet, and see everything each breaker feeds. This adds a Breakers page to the sidebar. Open it after this to import your panel file."
+      }
+    },
+    "abort": { "single_instance_allowed": "Which Breaker is already set up." }
+  }
+}
