@@ -99,7 +99,17 @@ const pageButtons = ({ app, u, M, s, v }) => ({
   },
 });
 
-const NO_PRINT = 'Printing did not open here. Try it on a computer.';
+// Closes the window, then prints. The print code is only loaded when it is needed.
+const print = async (app, start) => {
+  app.ui.dialog = '';
+  app.draw();
+  try {
+    await start();
+  } catch {
+    app.toast('Printing did not open. Check your connection, or try it on a computer.');
+  }
+};
+
 // Undo, printing, exporting and copying.
 const fileButtons = ({ app, u, M }) => ({
   undo: () => app.undo(),
@@ -111,16 +121,8 @@ const fileButtons = ({ app, u, M }) => ({
     u.dialog = 'print';
     app.draw();
   },
-  printfull: async () => {
-    u.dialog = '';
-    app.draw();
-    (await import('./print.js')).printPanel(M).catch(() => app.toast(NO_PRINT));
-  },
-  printsticker: async () => {
-    u.dialog = '';
-    app.draw();
-    (await import('./sticker.js')).printSticker(M).catch(() => app.toast(NO_PRINT));
-  },
+  printfull: () => print(app, async () => (await import('./print.js')).printPanel(M)),
+  printsticker: () => print(app, async () => (await import('./sticker.js')).printSticker(M)),
   export: () => {
     const n = { ...M.doc, exported: new Date().toISOString().slice(0, 10) },
       l = document.createElement('a');
