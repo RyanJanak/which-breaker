@@ -1,6 +1,11 @@
 // Everything but the breaker handles and the plates takes its look from the active Home Assistant theme.
 export const CSS = `
 :host {
+  /* Room for the status bar, home bar and notch. Home Assistant's app sets its own values. */
+  --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --left: var(--safe-area-content-inset-left, var(--safe-area-inset-left, env(safe-area-inset-left, 0px)));
+  --right: var(--safe-area-content-inset-right, var(--safe-area-inset-right, env(safe-area-inset-right, 0px)));
   --p: var(--primary-color, #009ac7);
   --pt: var(--text-primary-color, #fff);
   --bg: var(--primary-background-color, #fafafa);
@@ -85,8 +90,8 @@ button {
 }
 header {
   flex: none;
-  min-height: 56px;
-  padding: env(safe-area-inset-top, 0px) 10px 0;
+  min-height: calc(56px + var(--top));
+  padding: var(--top) max(10px, var(--right)) 0 max(10px, var(--left));
   display: flex;
   align-items: center;
   gap: 6px;
@@ -179,8 +184,7 @@ header .btn:not(.p) {
   flex: 1;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 12px max(12px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom, 0px))
-    max(12px, env(safe-area-inset-left));
+  padding: 12px max(12px, var(--right)) calc(16px + var(--bottom)) max(12px, var(--left));
   position: relative;
 }
 .card {
@@ -645,7 +649,7 @@ label.fl {
 .toast {
   position: absolute;
   left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(16px + var(--bottom));
   transform: translateX(-50%);
   z-index: 20;
   background: #1d1f1f;
@@ -669,7 +673,7 @@ label.fl {
   background: #0008;
   display: grid;
   place-items: center;
-  padding: 12px;
+  padding: max(12px, var(--top)) max(12px, var(--right)) max(12px, var(--bottom)) max(12px, var(--left));
 }
 .dlg {
   background: var(--card);
@@ -693,7 +697,7 @@ label.fl {
   background: var(--card);
   border-top: 2px solid var(--p);
   box-shadow: 0 -6px 24px #0005;
-  padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  padding: 14px max(14px, var(--right)) calc(14px + var(--bottom)) max(14px, var(--left));
   display: grid;
   gap: 12px;
   align-content: start;

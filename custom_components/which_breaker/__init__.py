@@ -99,6 +99,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         sidebar_icon="mdi:wizard-hat",
         require_admin=False,
         config={},
+        handle_safe_area=True,  # styles.js leaves room for the status bar; without this it is added twice
     )
     card = f"{url}/card.js"
     frontend.add_extra_js_url(hass, card)
