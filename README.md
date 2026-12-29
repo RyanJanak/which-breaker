@@ -1,4 +1,9 @@
-# Which Breaker
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RyanJanak/which-breaker/main/custom_components/which_breaker/brand/dark_logo.png">
+    <img src="https://raw.githubusercontent.com/RyanJanak/which-breaker/main/custom_components/which_breaker/brand/logo.png" alt="Which Breaker" height="128">
+  </picture>
+</h1>
 
 Find the breaker for any outlet, and see everything each breaker feeds. For Home Assistant.
 

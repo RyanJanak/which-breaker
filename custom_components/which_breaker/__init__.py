@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
+from functools import partial
 import hashlib
 import json
 from pathlib import Path
@@ -96,14 +97,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         webcomponent_name="which-breaker-page",
         module_url=f"{url}/page.js",
         sidebar_title="Breakers",
-        sidebar_icon="mdi:wizard-hat",
+        sidebar_icon="which-breaker:hat",
         require_admin=False,
         config={},
         handle_safe_area=True,  # styles.js leaves room for the status bar; without this it is added twice
     )
-    card = f"{url}/card.js"
-    frontend.add_extra_js_url(hass, card)
-    entry.async_on_unload(lambda: frontend.remove_extra_js_url(hass, card))
+    for file in ("icon.js", "card.js"):  # the sidebar icon and the dashboard card
+        script = f"{url}/{file}"
+        frontend.add_extra_js_url(hass, script)
+        entry.async_on_unload(partial(frontend.remove_extra_js_url, hass, script))
     return True
 
 
