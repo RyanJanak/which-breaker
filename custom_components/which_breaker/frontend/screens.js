@@ -20,7 +20,7 @@ export const Screens = Base =>
                   btn('fix', 'To fix') +
                   btn('print', 'Print or PDF')
                 : ''
-            }${ib('search', 'search', 'Search')}${this.canEdit ? btn('edit', 'Edit') : ''}${ib('more', 'menu', 'More')}`
+            }${ib('search', 'search', 'Search')}${this.wide && this.canEdit ? btn('edit', 'Edit') : ''}${ib('more', 'menu', 'More')}`
           : `${btn('undo', 'Undo', { off: !this.undos.length })}${btn(
               'done',
               u.mode === 'edit' ? 'Done' : 'Stop',
@@ -483,7 +483,7 @@ export const Screens = Base =>
               ${x}
             </div>
             ${
-              this.canEdit ? btn('test', 'Test breakers') : ''
+              this.canEdit ? (this.wide ? '' : btn('edit', 'Edit')) + btn('test', 'Test breakers') : ''
             }${btn('fix', 'For the electrician')}${btn('print', 'Print or save a PDF')}${btn('export', 'Export everything to a file')}${
               this.canEdit ? this.fileBtn('Import a file').replace('btn p', 'btn') : ''
             }
